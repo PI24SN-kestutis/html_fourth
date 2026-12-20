@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="lt" data-bs-theme="dark">
+<html lang="lt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,18 +14,18 @@
         <img src="images/scissors_c.png" alt="Aukso Barzda logotipas" class="header-logo">
         <div class="header-text">
             <h1>AUKSO BARZDA</h1>
-            <p class="subtitle">Klasikinis kirpimas ir barzdos priežiūra tikriems vyrams</p>
+            <p class="subtitle">Vyriški kirpimai ir barzdos priežiūra</p>
         </div>
     </div>
 </header>
 
-<nav aria-label="Pagrindinis meniu">
+<nav>
     <ul class="nav nav-pills nav-menu">
         <li><a href="index.html">Pagrindinis</a></li>
         <li><a href="apie.html">Apie mus</a></li>
         <li><a href="galerija.html">Galerija</a></li>
         <li><a href="anketa.html">Registracija vizitui</a></li>
-        <li><a href="zaidimas.html" class="active" aria-current="page">Žaidimas</a></li>
+        <li><a href="zaidimas.html" class="active">Žaidimas</a></li>
         <li><a href="nustatymai.html">Nustatymai</a></li>
     </ul>
 </nav>
@@ -33,10 +33,9 @@
 <div id="layout-container" class="container my-4">
     <div class="row justify-content-center">
         <main class="col-12 col-md-10 col-lg-8">
-            <div class="content-area game-panel">
-                <p class="eyebrow">Mini edukacinis žaidimas</p>
+            <div class="content-area">
                 <h2>Atspėk skaičių</h2>
-                <p>Kompiuteris sugeneruoja sveiką skaičių nuo 1 iki 100. Po kiekvieno bandymo gausite užuominą, o apačioje matysite spėjimų skaičių ir visus žingsnius.</p>
+                <p>Kompiuteris sugalvoja skaičių nuo 1 iki 100. Po kiekvieno spėjimo pasakys, ar per daug, ar per mažai. Apačioje matysis, kiek kartų spėjote ir kokius skaičius.</p>
 
                 <form id="guess-form" class="guess-form" novalidate>
                     <label for="guess">Jūsų spėjimas</label>
@@ -47,11 +46,11 @@
                     </div>
                 </form>
 
-                <p id="game-feedback" class="game-feedback" aria-live="polite"></p>
-                <section class="game-progress" aria-label="Žaidimo eiga">
+                <p id="game-feedback" class="game-feedback"></p>
+                <div class="game-progress">
                     <p><strong>Spėjimų skaičius:</strong> <span id="guess-count">0</span></p>
                     <p><strong>Žingsniai:</strong> <span id="guess-steps">Dar nėra spėjimų.</span></p>
-                </section>
+                </div>
             </div>
         </main>
     </div>

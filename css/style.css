@@ -1,76 +1,107 @@
-/* Trečias praktinis darbas: Bootstrap tinklelis ir CSS Secrets technikos.
-   Bootstrap įkeliamas pirmas; čia aprašoma svetainės išvaizda. */
+/* spalvos kintamaisiais, kad jas galėtų keisti JS nustatymai */
+:root {
+    --page-bg: #f4efe6;
+    --sidebar-bg: #e9e1d3;
+    --surface: #fffdf9;
+    --border-color: #ddd3c4;
+    --text-color: #2b2420;
+    --muted-color: #6b5d52;
+    --accent: #a0522d;
+    --accent-hover: #874427;
+    --second: #3f5e5a;
+    --heading-color: #2b2420;
+    --heading-scale: 1;
+}
+/* vėsus fonas */
+html[data-theme="cool"] {
+    --page-bg: #e8ecea;
+    --sidebar-bg: #d9e0dd;
+    --surface: #fbfcfb;
+    --border-color: #c6d0cc;
+    --muted-color: #56635f;
+}
+/* šiltas fonas */
+html[data-theme="warm"] {
+    --page-bg: #f6e4d2;
+    --sidebar-bg: #ecd3bb;
+    --surface: #fff8f1;
+    --border-color: #e0c4a8;
+    --muted-color: #74574a;
+}
+
 * { box-sizing: border-box; }
 body {
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
-    background: #1a1a1a;
-    color: #e0e0e0;
-    /* CSS Secrets #41, p. 288–291: poraštė apačioje be fixed. */
+    background: var(--page-bg);
+    color: var(--text-color);
+    /* sticky footer (CSS Secrets) */
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
+h1, h2, h3 { color: var(--heading-color); }
 #layout-container { flex: 1; }
 #main-header {
-    background: #111;
-    color: #c5a059;
+    background: var(--page-bg);
     padding: 24px 16px;
-    border-bottom: 2px solid #c5a059;
+    border-bottom: 2px solid var(--accent);
 }
 .logo-container { display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 900px; margin: auto; }
-.header-logo { width: 65px; height: auto; flex-shrink: 0; filter: drop-shadow(0 2px 4px #0008); }
-.header-text { min-width: 0; }
-.header-text h1 { margin: 0; font-size: 2.2rem; letter-spacing: 2px; }
-.subtitle { margin: 5px 0 0; font-style: italic; font-size: 1rem; color: #ccc; }
-nav { background: #242424; border-bottom: 1px solid #333; }
+.header-logo { width: 65px; height: auto; flex-shrink: 0; filter: drop-shadow(0 2px 3px #0003); }
+.header-text h1 { margin: 0; font-size: calc(2.2rem * var(--heading-scale)); letter-spacing: 2px; }
+.subtitle { margin: 5px 0 0; font-style: italic; font-size: 1rem; color: var(--muted-color); }
+nav { background: #2b2420; }
 .nav-menu { justify-content: center; gap: 8px; padding: 12px; }
-.nav-menu li a { display: block; min-height: 44px; padding: 10px 16px; border-radius: 4px; color: #fff; text-decoration: none; font-weight: bold; font-size: .9rem; text-transform: uppercase; }
-.nav-menu a:hover, .nav-menu a.active { color: #111; background: #c5a059; }
-.sidebar, .content-area { min-width: 0; overflow-wrap: anywhere; padding: 20px; background: #242424; border: 1px solid #3d3d3d; border-radius: 6px; }
-.content-area h2 { font-size: 1.6rem; margin-bottom: 16px; }
-.sidebar h3, .content-area h3 { font-size: 1.2rem; }
+.nav-menu li a { display: block; padding: 10px 16px; border-radius: 4px; color: #f4efe6; text-decoration: none; font-weight: bold; font-size: .9rem; text-transform: uppercase; }
+.nav-menu a:hover, .nav-menu a.active { color: #fff; background: var(--accent); }
+.sidebar, .content-area { padding: 20px; }
+.content-area { background: var(--surface); border: 1px solid var(--border-color); border-radius: 2px; }
+.sidebar { background: var(--sidebar-bg); }
+.content-area h2 { font-size: calc(1.6rem * var(--heading-scale)); margin-bottom: 16px; }
+.sidebar h3, .content-area h3 { font-size: calc(1.2rem * var(--heading-scale)); }
+.sidebar h3 { color: var(--accent); font-size: calc(1rem * var(--heading-scale)); text-transform: uppercase; letter-spacing: 1px; }
 .info-list, .styled-list { padding-left: 20px; }
 #layout-container .sidebar-box { color: #888; }
 .sidebar-box {
-    color: #c5a059 !important; /* Be !important laimėtų ID taisyklė. */
+    color: #7a3d20 !important;
     margin-top: 24px;
     padding: 16px;
-    border-left: 4px solid #c5a059;
-    /* CSS Secrets #5, p. 40–49: įstrižos juostos be paveikslėlio. */
-    background: repeating-linear-gradient(45deg, #1b1610 0, #1b1610 10px, #292116 10px, #292116 20px);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    box-shadow: inset 0 0 10px rgba(43, 36, 32, .25);
+    /* juostuotas fonas (CSS Secrets) */
+    background: repeating-linear-gradient(45deg, #f6ebdd 0, #f6ebdd 10px, #ecdcc8 10px, #ecdcc8 20px);
 }
 .sidebar-box p { margin: 0; }
 .table-scroll { max-width: 100%; margin-top: 20px; }
-.data-table { --bs-table-bg: #242424; --bs-table-color: #e0e0e0; --bs-table-border-color: #444; --bs-table-hover-bg: #30291e; --bs-table-hover-color: #fff; min-width: 560px; margin-bottom: 0; }
-.data-table th, .data-table td { padding: 12px; border: 1px solid #444; }
-.data-table th { background: #2e2418; color: #c5a059; }
+.data-table { --bs-table-bg: var(--surface); --bs-table-color: var(--text-color); --bs-table-border-color: var(--border-color); --bs-table-hover-bg: #f3e6d6; --bs-table-hover-color: #2b2420; min-width: 560px; margin-bottom: 0; }
+.data-table th, .data-table td { padding: 12px; border: 1px solid var(--border-color); }
+.data-table th { background: #2b2420; color: #f4efe6; }
 .gallery-grid { margin-top: 4px; }
-.gallery-item { min-width: 0; overflow: hidden; background: #1a1a1a; border-color: #444; }
+.gallery-item { overflow: hidden; background: none; border: 0; border-radius: 0; }
 .gallery-item img { width: 100%; height: 190px; object-fit: cover; display: block; }
-.caption { margin: 0; padding: 12px; color: #c5a059; text-align: center; }
+.caption { margin: 0; padding: 8px 0 0; color: var(--muted-color); font-size: .9rem; }
 .form-group { margin-bottom: 18px; }
 .form-group label, .label-heading { display: block; margin-bottom: 6px; font-weight: bold; }
-.form-control, .form-select { min-width: 0; min-height: 44px; font-family: inherit; }
+.form-control, .form-select { font-family: inherit; }
 .radio-label, .checkbox-label { font-weight: normal !important; cursor: pointer; }
-.radio-label input, .checkbox-label input { accent-color: #c5a059; }
-.btn-submit, .btn-reset { min-height: 44px; padding: 12px 20px; margin-bottom: 8px; }
-/* CSS Secrets #14 taip pat pateikia prasmingą inherit pavyzdį žemiau. */
-.btn-submit { background: #c5a059; color: #111; font-weight: bold; }
-.btn-submit:hover { background: #ddba79; color: #111; }
-.btn-reset { background: #444; color: #fff; }
-.btn-reset:hover { background: #555; color: #fff; }
-.table-scroll:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #e7bd6d; outline-offset: 3px; }
-.duration-section { padding-top: 24px; border-top: 1px solid #444; }
-/* CSS Secrets #14, p. 114–117: 40 % sektorius su pusapskritimiu. */
+.radio-label input, .checkbox-label input { accent-color: var(--accent); }
+.btn-submit, .btn-reset { padding: 10px 20px; margin-bottom: 8px; }
+.btn-submit { background: var(--accent); color: #fff; font-weight: bold; }
+.btn-submit:hover { background: var(--accent-hover); color: #fff; }
+.btn-reset { background: var(--border-color); color: var(--text-color); }
+.btn-reset:hover { background: #cbbfae; color: var(--text-color); }
+.duration-section { padding-top: 24px; border-top: 1px solid var(--border-color); }
+/* pie chart (CSS Secrets) */
 .duration-pie {
     width: 140px;
     height: 140px;
     margin: auto;
     border-radius: 50%;
-    background-color: #c5a059;
-    background-image: linear-gradient(to right, transparent 50%, #617b8c 0);
+    background-color: var(--accent);
+    background-image: linear-gradient(to right, transparent 50%, var(--second) 0);
 }
 .duration-pie::before {
     content: '';
@@ -78,384 +109,75 @@ nav { background: #242424; border-bottom: 1px solid #333; }
     height: 100%;
     margin-left: 50%;
     border-radius: 0 100% 100% 0 / 50%;
-    background-color: inherit; /* Paveldi auksinę spalvą; pašalinus diagrama pasikeičia. */
+    background-color: inherit;
     transform-origin: left;
-    transform: rotate(.4turn); /* 0,4 × 360 = 144 laipsniai = 40 %. */
+    transform: rotate(.4turn); /* 40% */
 }
 .chart-legend { list-style: none; padding: 0; }
 .chart-legend li { margin-bottom: 8px; }
 .legend-key { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 3px; }
-.hair-key { background: #c5a059; }
-.beard-key { background: #617b8c; }
-#main-footer { flex-shrink: 0; background: #0d0d0d; color: #aaa; text-align: center; padding: 24px 16px; border-top: 1px solid #333; }
-#main-footer p { margin: 0; }
-/* 1. Telefonas: mažiau nei 576 px. Bootstrap klasės be priesagos. */
-@media (max-width: 575.98px) {
-    .logo-container { flex-direction: column; gap: 12px; text-align: center; }
-    .header-text h1 { font-size: 1.6rem; }
-    .header-logo { width: 50px; }
-    .nav-menu { flex-direction: column; text-align: center; }
-    .sidebar, .content-area { padding: 16px; }
-    .btn-submit, .btn-reset { width: 100%; }
-}
-/* 2. Planšetė: nuo 576 px. Stulpelius valdo Bootstrap sm klasės. */
-@media (min-width: 576px) {
-    .content-area { padding: 24px; }
-}
-/* 3. Nešiojamas kompiuteris: nuo 992 px. Bootstrap lg klasės. */
-@media (min-width: 992px) {
-    .content-area { padding: 28px; }
-}
-/* 4. Didelis ekranas: nuo 1200 px. Bootstrap xl klasės. */
-@media (min-width: 1200px) {
-    .header-text h1 { font-size: 2.5rem; }
-    .gallery-item img { height: 210px; }
-}
+.hair-key { background: var(--accent); }
+.beard-key { background: var(--second); }
 
-/* =========================================================
-   KETVIRTAS PRAKTINIS DARBAS: JS valdomi išvaizdos nustatymai
-   ========================================================= */
-:root {
-    --page-bg: #1a1a1a;
-    --header-bg: #111111;
-    --nav-bg: #242424;
-    --surface: #242424;
-    --surface-deep: #1a1a1a;
-    --surface-accent: #2e2418;
-    --border-color: #3d3d3d;
-    --text-color: #e0e0e0;
-    --muted-color: #aaaaaa;
-    --accent-color: #c5a059;
-    --accent-contrast: #111111;
-    --heading-color: #c5a059;
-    --heading-scale: 1;
-    --control-bg: #1a1a1a;
-}
+/* formos klaidos */
+.field-error { min-height: 1.25rem; margin: 4px 0 0; color: #b02a2a; font-size: .9rem; }
 
-html[data-theme="light"] {
-    --page-bg: #f5f0e7;
-    --header-bg: #fffdf9;
-    --nav-bg: #ebe0cf;
-    --surface: #fffdf9;
-    --surface-deep: #f7efe2;
-    --surface-accent: #efe0c7;
-    --border-color: #cdbfae;
-    --text-color: #26211c;
-    --muted-color: #5f5548;
-    --accent-color: #86601e;
-    --accent-contrast: #ffffff;
-    --control-bg: #ffffff;
-}
+/* registracijos patvirtinimo langas */
+.confirmation-dialog { width: min(92vw, 520px); padding: 0; color: var(--text-color); background: var(--surface); border: 1px solid var(--border-color); border-radius: 4px; }
+.confirmation-dialog::backdrop { background: rgba(43, 36, 32, .6); }
+.dialog-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; background: #2b2420; }
+.dialog-header h2 { margin: 0; color: #f4efe6; font-size: calc(1.4rem * var(--heading-scale)); }
+.dialog-close { padding: 0 6px; color: #f4efe6; background: none; border: 0; font-size: 1.8rem; line-height: 1; }
+.dialog-body { padding: 20px 24px 12px; }
+.confirmation-details { padding-left: 20px; }
 
-html[data-theme="warm"] {
-    --page-bg: #2b201b;
-    --header-bg: #1d1512;
-    --nav-bg: #3b2c24;
-    --surface: #382923;
-    --surface-deep: #2c211d;
-    --surface-accent: #4c3428;
-    --border-color: #705847;
-    --text-color: #f3e4d3;
-    --muted-color: #d7c1ab;
-    --accent-color: #dd9a4f;
-    --accent-contrast: #24170f;
-    --control-bg: #2c211d;
-}
+/* nustatymai */
+.settings-form { max-width: 560px; }
+.form-control-color { width: 72px; padding: 4px; }
+.form-range::-webkit-slider-thumb { background: var(--accent); }
+.form-range::-moz-range-thumb { background: var(--accent); }
+.settings-status { min-height: 1.5rem; margin-top: 16px; color: var(--accent); }
 
-body {
-    background: var(--page-bg);
-    color: var(--text-color);
-}
-
-#main-header {
-    background: var(--header-bg);
-    color: var(--accent-color);
-    border-bottom-color: var(--accent-color);
-}
-
-nav {
-    background: var(--nav-bg);
-    border-bottom-color: var(--border-color);
-}
-
-.nav-menu li a {
-    color: var(--text-color);
-}
-
-.nav-menu a:hover,
-.nav-menu a.active {
-    color: var(--accent-contrast);
-    background: var(--accent-color);
-}
-
-.sidebar,
-.content-area,
-.gallery-item {
-    background: var(--surface);
-    color: var(--text-color);
-    border-color: var(--border-color);
-}
-
-.data-table {
-    --bs-table-bg: var(--surface);
-    --bs-table-color: var(--text-color);
-    --bs-table-border-color: var(--border-color);
-    --bs-table-hover-bg: var(--surface-accent);
-    --bs-table-hover-color: var(--text-color);
-}
-
-.data-table th,
-.data-table td {
-    border-color: var(--border-color);
-}
-
-.data-table th {
-    background: var(--surface-accent);
-    color: var(--heading-color);
-}
-
-.form-control,
-.form-select {
-    color: var(--text-color);
-    background-color: var(--control-bg);
-    border-color: var(--border-color);
-}
-
-.form-control:focus,
-.form-select:focus {
-    color: var(--text-color);
-    background-color: var(--control-bg);
-    border-color: var(--accent-color);
-    box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--accent-color), transparent 75%);
-}
-
-h1,
-h2,
-h3 {
-    color: var(--heading-color);
-}
-
-#main-header .header-text h1 {
-    font-size: calc(2.2rem * var(--heading-scale));
-}
-
-.content-area h2 {
-    font-size: calc(1.6rem * var(--heading-scale));
-}
-
-.sidebar h3,
-.content-area h3 {
-    font-size: calc(1.2rem * var(--heading-scale));
-}
-
-.subtitle,
-#main-footer {
-    color: var(--muted-color);
-}
-
-.caption {
-    color: var(--heading-color);
-}
-
-.btn-submit {
-    color: var(--accent-contrast);
-    background: var(--accent-color);
-}
-
-.btn-submit:hover,
-.btn-submit:focus-visible {
-    color: var(--accent-contrast);
-    background: color-mix(in srgb, var(--accent-color), white 15%);
-}
-
-.btn-reset {
-    color: var(--text-color);
-    background: var(--nav-bg);
-    border: 1px solid var(--border-color);
-}
-
-.btn-reset:hover,
-.btn-reset:focus-visible {
-    color: var(--text-color);
-    background: var(--surface-accent);
-}
-
-.field-error {
-    min-height: 1.25rem;
-    margin: 4px 0 0;
-    color: #e36c6c;
-    font-size: .9rem;
-}
-
-.form-control.is-invalid,
-.form-select.is-invalid {
-    border-color: #e36c6c;
-    background-image: none;
-}
-
-.confirmation-dialog {
-    width: min(92vw, 560px);
-    padding: 0;
-    color: var(--text-color);
-    background: var(--surface);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    box-shadow: 0 16px 50px #0008;
-}
-
-.confirmation-dialog::backdrop {
-    background: #000a;
-}
-
-.confirmation-dialog > p,
-.confirmation-dialog > .confirmation-details,
-.confirmation-dialog > .btn {
-    margin-left: 24px;
-    margin-right: 24px;
-}
-
-.dialog-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 20px 24px;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.dialog-header h2 {
-    margin: 0;
-    font-size: calc(1.45rem * var(--heading-scale));
-}
-
-.dialog-close {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    color: var(--text-color);
-    background: transparent;
-    border: 0;
-    border-radius: 50%;
-    font-size: 1.8rem;
-    line-height: 1;
-}
-
-.dialog-close:hover {
-    background: var(--surface-accent);
-}
-
-.confirmation-dialog > p {
-    margin-top: 20px;
-}
-
-.confirmation-details {
-    padding-left: 20px;
-}
-
-.confirmation-details li {
-    margin-bottom: 6px;
-}
-
-.confirmation-dialog > .btn {
-    margin-bottom: 24px;
-}
-
-.settings-form {
-    max-width: 560px;
-}
-
-.form-control-color {
-    width: 72px;
-    padding: 4px;
-}
-
-.form-range {
-    accent-color: var(--accent-color);
-}
-
-.settings-status {
-    min-height: 1.5rem;
-    margin-top: 16px;
-    color: var(--heading-color);
-}
-
-.eyebrow {
-    margin-bottom: 2px;
-    color: var(--heading-color);
-    font-size: .9rem;
-    font-weight: bold;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-
-.guess-form {
-    max-width: 540px;
-    margin-top: 24px;
-}
-
-.guess-form .form-control {
-    max-width: 170px;
-}
-
+/* žaidimas */
+.guess-form { max-width: 540px; margin-top: 24px; }
+.guess-form .form-control { max-width: 170px; }
 .game-feedback {
     min-height: 3rem;
     margin: 20px 0;
     padding: 14px 16px;
-    color: var(--text-color);
-    background: var(--surface-deep);
-    border-left: 4px solid var(--accent-color);
+    background: var(--page-bg);
+    border: 1px solid var(--accent);
     border-radius: 4px;
+    box-shadow: inset 0 0 8px rgba(43, 36, 32, .2);
 }
+.game-feedback[data-state="error"] { border-color: #b02a2a; color: #b02a2a; }
+.game-feedback[data-state="success"] { border-color: var(--second); color: var(--second); font-weight: bold; }
+.game-progress { padding: 16px; background: var(--sidebar-bg); }
+.game-progress p:last-child { margin-bottom: 0; }
 
-.game-feedback[data-state="error"] {
-    border-left-color: #e36c6c;
-}
-
-.game-feedback[data-state="success"] {
-    border-left-color: #63ba86;
-}
-
-.game-progress {
-    padding: 16px;
-    background: var(--surface-deep);
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-}
-
-.game-progress p:last-child {
-    margin-bottom: 0;
-}
-
-#main-footer {
-    color: var(--muted-color);
-    background: var(--header-bg);
-    border-top-color: var(--border-color);
-}
-
+#main-footer { flex-shrink: 0; background: #2b2420; color: #cfc4b5; text-align: center; padding: 24px 16px; }
+#main-footer p { margin: 0; }
+/* telefonas */
 @media (max-width: 575.98px) {
-    #main-header .header-text h1 {
-        font-size: calc(1.6rem * var(--heading-scale));
-    }
-
-    .confirmation-dialog > p,
-    .confirmation-dialog > .confirmation-details,
-    .confirmation-dialog > .btn {
-        margin-left: 16px;
-        margin-right: 16px;
-    }
-
-    .dialog-header {
-        padding: 16px;
-    }
-
-    .guess-form .form-control {
-        max-width: none;
-        width: 100%;
-    }
+    .logo-container { flex-direction: column; gap: 12px; text-align: center; }
+    .header-text h1 { font-size: calc(1.6rem * var(--heading-scale)); }
+    .header-logo { width: 50px; }
+    .nav-menu { flex-direction: column; text-align: center; }
+    .sidebar, .content-area { padding: 16px; }
+    .btn-submit, .btn-reset { width: 100%; }
+    .guess-form .form-control { max-width: none; }
+    .dialog-header, .dialog-body { padding-left: 16px; padding-right: 16px; }
 }
-
+/* planšetė */
+@media (min-width: 576px) {
+    .content-area { padding: 24px; }
+}
+/* nešiojamas kompiuteris */
+@media (min-width: 992px) {
+    .content-area { padding: 28px; }
+}
+/* didelis ekranas */
 @media (min-width: 1200px) {
-    #main-header .header-text h1 {
-        font-size: calc(2.5rem * var(--heading-scale));
-    }
+    .header-text h1 { font-size: calc(2.5rem * var(--heading-scale)); }
+    .gallery-item img { height: 210px; }
 }

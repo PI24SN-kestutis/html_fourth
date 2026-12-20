@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="lt" data-bs-theme="dark">
+<html lang="lt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,19 +14,19 @@
         <img src="images/scissors_c.png" alt="Aukso Barzda logotipas" class="header-logo">
         <div class="header-text">
             <h1>AUKSO BARZDA</h1>
-            <p class="subtitle">Klasikinis kirpimas ir barzdos priežiūra tikriems vyrams</p>
+            <p class="subtitle">Vyriški kirpimai ir barzdos priežiūra</p>
         </div>
     </div>
 </header>
 
-<nav aria-label="Pagrindinis meniu">
+<nav>
     <ul class="nav nav-pills nav-menu">
         <li><a href="index.html">Pagrindinis</a></li>
         <li><a href="apie.html">Apie mus</a></li>
         <li><a href="galerija.html">Galerija</a></li>
         <li><a href="anketa.html">Registracija vizitui</a></li>
         <li><a href="zaidimas.html">Žaidimas</a></li>
-        <li><a href="nustatymai.html" class="active" aria-current="page">Nustatymai</a></li>
+        <li><a href="nustatymai.html" class="active">Nustatymai</a></li>
     </ul>
 </nav>
 
@@ -35,21 +35,21 @@
         <main class="col-12 col-md-10 col-lg-8">
             <div class="content-area">
                 <h2>Išvaizdos nustatymai</h2>
-                <p>Pasirinkite foną, antraščių spalvą ir jų dydį. Nustatymai išsaugomi tik šios naršyklės vietinėje saugykloje.</p>
+                <p>Čia galite pasikeisti fono spalvą ir antraštes. Nustatymai išsaugomi šioje naršyklėje.</p>
 
                 <form id="settings-form" class="settings-form">
                     <div class="form-group">
-                        <label for="theme">Fono režimas</label>
+                        <label for="theme">Fonas</label>
                         <select id="theme" name="theme" class="form-select">
-                            <option value="night">Naktinis</option>
-                            <option value="light">Šviesus</option>
+                            <option value="light">Kreminis</option>
+                            <option value="cool">Vėsus</option>
                             <option value="warm">Šiltas</option>
                         </select>
                     </div>
 
                     <div class="form-group">
                         <label for="headingColor">Antraščių spalva</label>
-                        <input type="color" id="headingColor" name="headingColor" value="#c5a059" class="form-control form-control-color">
+                        <input type="color" id="headingColor" name="headingColor" value="#2b2420" class="form-control form-control-color">
                     </div>
 
                     <div class="form-group">
@@ -61,7 +61,7 @@
                         <button type="submit" class="btn btn-submit">Išsaugoti nustatymus</button>
                         <button type="button" id="restore-settings" class="btn btn-reset">Atkurti pradinius</button>
                     </div>
-                    <p id="settings-status" class="settings-status" aria-live="polite"></p>
+                    <p id="settings-status" class="settings-status"></p>
                 </form>
             </div>
         </main>

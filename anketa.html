@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="lt" data-bs-theme="dark">
+<html lang="lt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,17 +15,17 @@
         <img src="images/scissors_c.png" alt="Aukso Barzda logotipas" class="header-logo">
         <div class="header-text">
             <h1>AUKSO BARZDA</h1>
-            <p class="subtitle">Klasikinis kirpimas ir barzdos priežiūra tikriems vyrams</p>
+            <p class="subtitle">Vyriški kirpimai ir barzdos priežiūra</p>
         </div>
     </div>
 </header>
 
-<nav aria-label="Pagrindinis meniu">
+<nav>
     <ul class="nav nav-pills nav-menu">
         <li><a href="index.html">Pagrindinis</a></li>
         <li><a href="apie.html">Apie mus</a></li>
         <li><a href="galerija.html">Galerija</a></li>
-        <li><a href="anketa.html" class="active" aria-current="page">Registracija vizitui</a></li>
+        <li><a href="anketa.html" class="active">Registracija vizitui</a></li>
         <li><a href="zaidimas.html">Žaidimas</a></li>
         <li><a href="nustatymai.html">Nustatymai</a></li>
     </ul>
@@ -48,42 +48,42 @@
             <!-- Teksto laukas -->
             <div class="form-group">
                 <label for="vardas">Jūsų Vardas ir Pavardė:</label>
-                <input class="form-control" type="text" id="vardas" name="vardas" required placeholder="Jonas Jonaitis" aria-describedby="vardas-error">
+                <input class="form-control" type="text" id="vardas" name="vardas" required placeholder="Jonas Jonaitis">
                 <p class="field-error" id="vardas-error" data-error-for="vardas"></p>
             </div>
 
             <!-- El. paštas -->
             <div class="form-group">
                 <label for="elpastas">El. paštas (patvirtinimui):</label>
-                <input class="form-control" type="email" id="elpastas" name="elpastas" required placeholder="jonas@pastas.lt" aria-describedby="elpastas-error">
+                <input class="form-control" type="email" id="elpastas" name="elpastas" required placeholder="jonas@pastas.lt">
                 <p class="field-error" id="elpastas-error" data-error-for="elpastas"></p>
             </div>
 
             <!-- Telefonas -->
             <div class="form-group">
                 <label for="telefonas">Telefono numeris:</label>
-                <input class="form-control" type="tel" id="telefonas" name="telefonas" required placeholder="+370 600 00000" aria-describedby="telefonas-error">
+                <input class="form-control" type="tel" id="telefonas" name="telefonas" required placeholder="+370 600 00000">
                 <p class="field-error" id="telefonas-error" data-error-for="telefonas"></p>
             </div>
 
             <!-- Data -->
             <div class="form-group">
                 <label for="data">Pageidaujama vizito data:</label>
-                <input class="form-control" type="date" id="data" name="data" required aria-describedby="data-error">
+                <input class="form-control" type="date" id="data" name="data" required>
                 <p class="field-error" id="data-error" data-error-for="data"></p>
             </div>
 
             <!-- Skaičius -->
             <div class="form-group">
                 <label for="asmenys">Asmenų skaičius (pvz., su sūnumi):</label>
-                <input class="form-control" type="number" id="asmenys" name="asmenys" min="1" max="3" value="1" aria-describedby="asmenys-error">
+                <input class="form-control" type="number" id="asmenys" name="asmenys" min="1" max="3" value="1">
                 <p class="field-error" id="asmenys-error" data-error-for="asmenys"></p>
             </div>
 
             <!-- Pasirinkimo sąrašas (select) -->
             <div class="form-group">
                 <label for="paslauga">Pasirinkite paslaugą:</label>
-                <select class="form-select" id="paslauga" name="paslauga" required aria-describedby="paslauga-error">
+                <select class="form-select" id="paslauga" name="paslauga" required>
                     <option value="" selected disabled>Pasirinkite paslaugą</option>
                     <option value="kirpimas">Vyriškas kirpimas (25 €)</option>
                     <option value="barzda">Barzdos modeliavimas (20 €)</option>
@@ -107,7 +107,7 @@
             <!-- Checkbox -->
             <div class="form-group">
                 <label class="checkbox-label">
-                    <input type="checkbox" id="sutikimas" name="sutikimas" required aria-describedby="sutikimas-error"> Sutinku su vizitų atšaukimo taisyklėmis
+                    <input type="checkbox" id="sutikimas" name="sutikimas" required> Sutinku su vizitų atšaukimo taisyklėmis
                 </label>
                 <p class="field-error" id="sutikimas-error" data-error-for="sutikimas"></p>
             </div>
@@ -124,14 +124,17 @@
     </div>
 </div>
 
-<dialog id="confirmation-dialog" class="confirmation-dialog" aria-labelledby="confirmation-title">
+<!-- pranešimas po sėkmingos registracijos -->
+<dialog id="confirmation-dialog" class="confirmation-dialog">
     <div class="dialog-header">
-        <h2 id="confirmation-title">Registracija priimta</h2>
-        <button type="button" class="dialog-close" data-close-dialog aria-label="Uždaryti pranešimą">×</button>
+        <h2>Registracija priimta</h2>
+        <button type="button" class="dialog-close" data-close-dialog>×</button>
     </div>
-    <p>Duomenys įvesti sėkmingai. Jūsų registracijos santrauka:</p>
-    <ul id="confirmation-details" class="confirmation-details"></ul>
-    <button type="button" class="btn btn-submit" data-close-dialog>Gerai</button>
+    <div class="dialog-body">
+        <p>Ačiū! Jūsų įvesti duomenys:</p>
+        <ul id="confirmation-details" class="confirmation-details"></ul>
+        <button type="button" class="btn btn-submit" data-close-dialog>Gerai</button>
+    </div>
 </dialog>
 
 <footer id="main-footer"><p>&copy; 2026 Aukso Barzda Barber Shop. Visos teisės saugomos.</p></footer>

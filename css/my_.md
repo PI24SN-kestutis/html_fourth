@@ -18,7 +18,7 @@ Kaip parodyti: Ištrinate žodį inherit stilių faile ir perkraunate puslapį �
 
 Ką reiškia: Tai taisyklė, kuri apeina įprastą kaskadų specifiškumo tvarką ir suteikia stiliui aukščiausią prioritetą.
 
-Kur panaudota: Selektorius #layout-container .sidebar-box bando nustatyti pilką spalvą (#888888). Kadangi jis turi ID, įprastai jis nugalėtų klasę .sidebar-box. Tačiau prie .sidebar-box esantis color: #c5a059 !important; permuša ID selektorių ir tekstas tampa auksinis.
+Kur panaudota: Selektorius #layout-container .sidebar-box bando nustatyti pilką spalvą (#888888). Kadangi jis turi ID, įprastai jis nugalėtų klasę .sidebar-box. Tačiau prie .sidebar-box esantis color: #7a3d20 !important; permuša ID selektorių ir tekstas tampa varinis.
 
 Kaip parodyti: Ištrinate !important – tekstas šoniniame bloke iškart tampa pilkas, nes įsigalioja ID taisyklė.
 
