@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="lt" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Žaidimas | Aukso Barzda</title>
+    <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/site.js" defer></script>
+</head>
+<body>
+<header id="main-header">
+    <div class="logo-container">
+        <img src="images/scissors_c.png" alt="Aukso Barzda logotipas" class="header-logo">
+        <div class="header-text">
+            <h1>AUKSO BARZDA</h1>
+            <p class="subtitle">Klasikinis kirpimas ir barzdos priežiūra tikriems vyrams</p>
+        </div>
+    </div>
+</header>
+
+<nav aria-label="Pagrindinis meniu">
+    <ul class="nav nav-pills nav-menu">
+        <li><a href="index.html">Pagrindinis</a></li>
+        <li><a href="apie.html">Apie mus</a></li>
+        <li><a href="galerija.html">Galerija</a></li>
+        <li><a href="anketa.html">Registracija vizitui</a></li>
+        <li><a href="zaidimas.html" class="active" aria-current="page">Žaidimas</a></li>
+        <li><a href="nustatymai.html">Nustatymai</a></li>
+    </ul>
+</nav>
+
+<div id="layout-container" class="container my-4">
+    <div class="row justify-content-center">
+        <main class="col-12 col-md-10 col-lg-8">
+            <div class="content-area game-panel">
+                <p class="eyebrow">Mini edukacinis žaidimas</p>
+                <h2>Atspėk skaičių</h2>
+                <p>Kompiuteris sugeneruoja sveiką skaičių nuo 1 iki 100. Po kiekvieno bandymo gausite užuominą, o apačioje matysite spėjimų skaičių ir visus žingsnius.</p>
+
+                <form id="guess-form" class="guess-form" novalidate>
+                    <label for="guess">Jūsų spėjimas</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        <input class="form-control" type="number" id="guess" name="guess" min="1" max="100" step="1" inputmode="numeric" required>
+                        <button class="btn btn-submit" type="submit">Spėti</button>
+                        <button class="btn btn-reset" type="button" id="new-game">Naujas žaidimas</button>
+                    </div>
+                </form>
+
+                <p id="game-feedback" class="game-feedback" aria-live="polite"></p>
+                <section class="game-progress" aria-label="Žaidimo eiga">
+                    <p><strong>Spėjimų skaičius:</strong> <span id="guess-count">0</span></p>
+                    <p><strong>Žingsniai:</strong> <span id="guess-steps">Dar nėra spėjimų.</span></p>
+                </section>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer id="main-footer"><p>&copy; 2026 Aukso Barzda Barber Shop. Visos teisės saugomos.</p></footer>
+</body>
+</html>

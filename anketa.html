@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="lt" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aukso Barzda - Barber Shop</title>
+    <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/site.js" defer></script>
+</head>
+<body>
+
+<header id="main-header">
+    <div class="logo-container">
+        <img src="images/scissors_c.png" alt="Aukso Barzda logotipas" class="header-logo">
+        <div class="header-text">
+            <h1>AUKSO BARZDA</h1>
+            <p class="subtitle">Klasikinis kirpimas ir barzdos priežiūra tikriems vyrams</p>
+        </div>
+    </div>
+</header>
+
+<nav aria-label="Pagrindinis meniu">
+    <ul class="nav nav-pills nav-menu">
+        <li><a href="index.html">Pagrindinis</a></li>
+        <li><a href="apie.html">Apie mus</a></li>
+        <li><a href="galerija.html">Galerija</a></li>
+        <li><a href="anketa.html" class="active" aria-current="page">Registracija vizitui</a></li>
+        <li><a href="zaidimas.html">Žaidimas</a></li>
+        <li><a href="nustatymai.html">Nustatymai</a></li>
+    </ul>
+</nav>
+
+<div id="layout-container" class="container my-4">
+    <div class="row g-4">
+    <aside class="col-12 col-lg-4 col-xl-3">
+        <div class="sidebar h-100">
+        <h3>Svarbi informacija</h3>
+        <p>Vėluojant daugiau nei 15 min., vizitas gali būti perkeltas. Prašome atvykti 5 min. anksčiau.</p>
+            </div>
+    </aside>
+
+    <main class="col-12 col-lg-8 col-xl-9">
+        <div class="content-area h-100">
+        <h2>Registracija vizitui internetu</h2>
+        <form class="order-form" id="appointment-form" novalidate>
+
+            <!-- Teksto laukas -->
+            <div class="form-group">
+                <label for="vardas">Jūsų Vardas ir Pavardė:</label>
+                <input class="form-control" type="text" id="vardas" name="vardas" required placeholder="Jonas Jonaitis" aria-describedby="vardas-error">
+                <p class="field-error" id="vardas-error" data-error-for="vardas"></p>
+            </div>
+
+            <!-- El. paštas -->
+            <div class="form-group">
+                <label for="elpastas">El. paštas (patvirtinimui):</label>
+                <input class="form-control" type="email" id="elpastas" name="elpastas" required placeholder="jonas@pastas.lt" aria-describedby="elpastas-error">
+                <p class="field-error" id="elpastas-error" data-error-for="elpastas"></p>
+            </div>
+
+            <!-- Telefonas -->
+            <div class="form-group">
+                <label for="telefonas">Telefono numeris:</label>
+                <input class="form-control" type="tel" id="telefonas" name="telefonas" required placeholder="+370 600 00000" aria-describedby="telefonas-error">
+                <p class="field-error" id="telefonas-error" data-error-for="telefonas"></p>
+            </div>
+
+            <!-- Data -->
+            <div class="form-group">
+                <label for="data">Pageidaujama vizito data:</label>
+                <input class="form-control" type="date" id="data" name="data" required aria-describedby="data-error">
+                <p class="field-error" id="data-error" data-error-for="data"></p>
+            </div>
+
+            <!-- Skaičius -->
+            <div class="form-group">
+                <label for="asmenys">Asmenų skaičius (pvz., su sūnumi):</label>
+                <input class="form-control" type="number" id="asmenys" name="asmenys" min="1" max="3" value="1" aria-describedby="asmenys-error">
+                <p class="field-error" id="asmenys-error" data-error-for="asmenys"></p>
+            </div>
+
+            <!-- Pasirinkimo sąrašas (select) -->
+            <div class="form-group">
+                <label for="paslauga">Pasirinkite paslaugą:</label>
+                <select class="form-select" id="paslauga" name="paslauga" required aria-describedby="paslauga-error">
+                    <option value="" selected disabled>Pasirinkite paslaugą</option>
+                    <option value="kirpimas">Vyriškas kirpimas (25 €)</option>
+                    <option value="barzda">Barzdos modeliavimas (20 €)</option>
+                    <option value="kompleksas">Kompleksas: Kirpimas + Barzda (40 €)</option>
+                    <option value="skutimas">Tradicinis skutimas peiliuku (22 €)</option>
+                </select>
+                <p class="field-error" id="paslauga-error" data-error-for="paslauga"></p>
+            </div>
+
+            <!-- Radio pasirinkimai -->
+            <div class="form-group">
+                <span class="label-heading">Pasirinkite meistrą:</span>
+                <label class="radio-label">
+                    <input type="radio" name="meistras" value="tomas" checked> Tomas (Senior Barber)
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="meistras" value="lukas"> Lukas (Barber)
+                </label>
+            </div>
+
+            <!-- Checkbox -->
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="sutikimas" name="sutikimas" required aria-describedby="sutikimas-error"> Sutinku su vizitų atšaukimo taisyklėmis
+                </label>
+                <p class="field-error" id="sutikimas-error" data-error-for="sutikimas"></p>
+            </div>
+
+            <!-- Mygtukai (su inherit) -->
+            <div class="form-group">
+                <button type="submit" class="btn btn-submit">Patvirtinti registraciją</button>
+                <button type="reset" class="btn btn-reset">Išvalyti laukus</button>
+            </div>
+
+        </form>
+            </div>
+    </main>
+    </div>
+</div>
+
+<dialog id="confirmation-dialog" class="confirmation-dialog" aria-labelledby="confirmation-title">
+    <div class="dialog-header">
+        <h2 id="confirmation-title">Registracija priimta</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Uždaryti pranešimą">×</button>
+    </div>
+    <p>Duomenys įvesti sėkmingai. Jūsų registracijos santrauka:</p>
+    <ul id="confirmation-details" class="confirmation-details"></ul>
+    <button type="button" class="btn btn-submit" data-close-dialog>Gerai</button>
+</dialog>
+
+<footer id="main-footer"><p>&copy; 2026 Aukso Barzda Barber Shop. Visos teisės saugomos.</p></footer>
+
+</body>
+</html>

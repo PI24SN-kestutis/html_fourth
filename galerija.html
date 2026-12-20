@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="lt" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aukso Barzda - Barber Shop</title>
+    <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/site.js" defer></script>
+</head>
+<body>
+
+<header id="main-header">
+    <div class="logo-container">
+        <img src="images/scissors_c.png" alt="Aukso Barzda logotipas" class="header-logo">
+        <div class="header-text">
+            <h1>AUKSO BARZDA</h1>
+            <p class="subtitle">Klasikinis kirpimas ir barzdos priežiūra tikriems vyrams</p>
+        </div>
+    </div>
+</header>
+
+<nav aria-label="Pagrindinis meniu">
+    <ul class="nav nav-pills nav-menu">
+        <li><a href="index.html">Pagrindinis</a></li>
+        <li><a href="apie.html">Apie mus</a></li>
+        <li><a href="galerija.html" class="active" aria-current="page">Galerija</a></li>
+        <li><a href="anketa.html">Registracija vizitui</a></li>
+        <li><a href="zaidimas.html">Žaidimas</a></li>
+        <li><a href="nustatymai.html">Nustatymai</a></li>
+    </ul>
+</nav>
+
+<div id="layout-container" class="container my-4">
+    <div class="row g-4">
+    <aside class="col-12 col-lg-4 col-xl-3">
+        <div class="sidebar h-100">
+        <h3>Meistrų darbai</h3>
+        <p>Nuotraukose matote realius mūsų meistrų atliktus Fade kirpimus ir barzdos modeliavimus.</p>
+            </div>
+    </aside>
+
+    <main class="col-12 col-lg-8 col-xl-9">
+        <div class="content-area h-100">
+        <h2>Atliktų darbų galerija</h2>
+
+        <!-- Reikalavimas: Paveikslėlių blokas (nemažiau 6 pav.) -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 gallery-grid">
+            <div class="col">
+            <div class="card gallery-item h-100">
+                <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&q=80" alt="Klasikinis fade kirpimas">
+                <p class="caption">Klasikinis Fade</p>
+            </div>
+            </div>
+            <div class="col">
+            <div class="card gallery-item h-100">
+                <img src="./images/Olga_Jastremska-image.jpeg" alt="Barzdos skutimas">
+                <p class="caption">Skutimas peiliuku</p>
+            </div>
+            </div>
+            <div class="col">
+            <div class="card gallery-item h-100">
+                <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=500&q=80" alt="Barzdos modeliavimas">
+                <p class="caption">Barzdos linijos</p>
+            </div>
+            </div>
+            <div class="col">
+            <div class="card gallery-item h-100">
+                <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=500&q=80" alt="Barber kėdė ir interjeras">
+                <p class="caption">Autentiška aplinka</p>
+            </div>
+            </div>
+            <div class="col">
+            <div class="card gallery-item h-100">
+                <img src="./images/Ruslam_Malysh-image.jpeg" alt="Plaukų formavimas pomada">
+                <p class="caption">Plaukų stilizavimas</p>
+            </div>
+            </div>
+            <div class="col">
+            <div class="card gallery-item h-100">
+                <img src="./images/Aleksander_Volkov-image.jpeg" alt="Barberio įrankiai">
+                <p class="caption">Profesionalūs įrankiai</p>
+            </div>
+            </div>
+        </div>
+            </div>
+    </main>
+    </div>
+</div>
+
+<footer id="main-footer"><p>&copy; 2026 Aukso Barzda Barber Shop. Visos teisės saugomos.</p></footer>
+
+</body>
+</html>
